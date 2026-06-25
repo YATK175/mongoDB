@@ -1,0 +1,1990 @@
+Поточна база даних: task_manager_db
+
+========================================
+GET-ЗАПИТИ ДО БАЗИ TASK MANAGER
+========================================
+
+1. GET /users
+Список усіх користувачів:
+[
+  {
+    name: 'Анна Коваленко',
+    email: 'anna.kovalenko@gmail.com',
+    role: 'manager',
+    createdAt: ISODate('2026-01-12T10:00:00.000Z')
+  },
+  {
+    name: 'Марія Мельник',
+    email: 'maria.melnyk@gmail.com',
+    role: 'user',
+    createdAt: ISODate('2026-01-18T12:00:00.000Z')
+  },
+  {
+    name: 'Олексій Бондаренко',
+    email: 'oleksii.bondarenko@gmail.com',
+    role: 'user',
+    createdAt: ISODate('2026-01-15T11:00:00.000Z')
+  },
+  {
+    name: 'Олена Петренко',
+    email: 'olena.petrenko@gmail.com',
+    role: 'admin',
+    createdAt: ISODate('2026-01-20T13:00:00.000Z')
+  },
+  {
+    name: 'Ярослав Ткаченко',
+    email: 'yaroslav.tkachenko@gmail.com',
+    role: 'manager',
+    createdAt: ISODate('2026-01-10T09:00:00.000Z')
+  }
+]
+
+2. GET /users/{id}
+Отримання одного користувача:
+{
+  _id: ObjectId('6a3c3f1a339a45d9b9abc116'),
+  name: 'Олексій Бондаренко',
+  email: 'oleksii.bondarenko@gmail.com',
+  role: 'user',
+  createdAt: ISODate('2026-01-15T11:00:00.000Z')
+}
+
+3. GET /users?role=user
+Користувачі з роллю user:
+[
+  {
+    name: 'Олексій Бондаренко',
+    role: 'user'
+  },
+  {
+    name: 'Марія Мельник',
+    role: 'user'
+  }
+]
+
+4. Користувачі, роль яких не admin:
+[
+  {
+    name: 'Ярослав Ткаченко',
+    role: 'manager'
+  },
+  {
+    name: 'Анна Коваленко',
+    role: 'manager'
+  },
+  {
+    name: 'Олексій Бондаренко',
+    role: 'user'
+  },
+  {
+    name: 'Марія Мельник',
+    role: 'user'
+  }
+]
+
+5. Користувачі з роллю user або manager:
+[
+  {
+    name: 'Ярослав Ткаченко',
+    role: 'manager'
+  },
+  {
+    name: 'Анна Коваленко',
+    role: 'manager'
+  },
+  {
+    name: 'Олексій Бондаренко',
+    role: 'user'
+  },
+  {
+    name: 'Марія Мельник',
+    role: 'user'
+  }
+]
+
+6. Користувачі, роль яких не user і не admin:
+[
+  {
+    name: 'Ярослав Ткаченко',
+    role: 'manager'
+  },
+  {
+    name: 'Анна Коваленко',
+    role: 'manager'
+  }
+]
+
+7. GET /projects
+Список проєктів:
+[
+  {
+    title: 'Портал документації',
+    status: 'completed',
+    createdAt: ISODate('2026-03-10T12:00:00.000Z'),
+    dueDate: ISODate('2026-05-30T18:00:00.000Z')
+  },
+  {
+    title: 'Система обліку помилок',
+    status: 'active',
+    createdAt: ISODate('2026-03-01T11:00:00.000Z'),
+    dueDate: ISODate('2026-08-20T18:00:00.000Z')
+  },
+  {
+    title: 'Інтернет-магазин',
+    status: 'planning',
+    createdAt: ISODate('2026-02-10T10:00:00.000Z'),
+    dueDate: ISODate('2026-09-15T18:00:00.000Z')
+  },
+  {
+    title: 'Система керування завданнями',
+    status: 'active',
+    createdAt: ISODate('2026-02-01T09:00:00.000Z'),
+    dueDate: ISODate('2026-07-30T18:00:00.000Z')
+  }
+]
+
+8. GET /projects/{id}
+Отримання одного проєкту:
+{
+  _id: ObjectId('6a3c3f1a339a45d9b9abc119'),
+  title: 'Система керування завданнями',
+  description: 'Вебсистема для створення проєктів та керування командними завданнями',
+  ownerId: ObjectId('6a3c3f1a339a45d9b9abc114'),
+  memberIds: [
+    ObjectId('6a3c3f1a339a45d9b9abc114'),
+    ObjectId('6a3c3f1a339a45d9b9abc116'),
+    ObjectId('6a3c3f1a339a45d9b9abc117')
+  ],
+  status: 'active',
+  createdAt: ISODate('2026-02-01T09:00:00.000Z'),
+  dueDate: ISODate('2026-07-30T18:00:00.000Z')
+}
+
+9. GET /projects?status=active
+Активні проєкти:
+[
+  {
+    title: 'Система керування завданнями',
+    status: 'active',
+    dueDate: ISODate('2026-07-30T18:00:00.000Z')
+  },
+  {
+    title: 'Система обліку помилок',
+    status: 'active',
+    dueDate: ISODate('2026-08-20T18:00:00.000Z')
+  }
+]
+
+10. Проєкти з датою завершення у заданому періоді:
+[
+  {
+    title: 'Система керування завданнями',
+    status: 'active',
+    dueDate: ISODate('2026-07-30T18:00:00.000Z')
+  },
+  {
+    title: 'Система обліку помилок',
+    status: 'active',
+    dueDate: ISODate('2026-08-20T18:00:00.000Z')
+  },
+  {
+    title: 'Інтернет-магазин',
+    status: 'planning',
+    dueDate: ISODate('2026-09-15T18:00:00.000Z')
+  }
+]
+
+11. GET /tasks
+Список усіх завдань:
+[
+  {
+    title: 'Підготувати інструкцію користувача',
+    status: 'done',
+    priority: 'low',
+    tags: [
+      'manual',
+      'documentation'
+    ],
+    dueDate: null
+  },
+  {
+    title: 'Перевірити документацію API',
+    status: 'done',
+    priority: 'low',
+    tags: [
+      'api',
+      'docs'
+    ],
+    dueDate: ISODate('2026-05-20T18:00:00.000Z')
+  },
+  {
+    title: 'Створити структуру бази даних',
+    status: 'done',
+    priority: 'high',
+    tags: [
+      'mongodb',
+      'database'
+    ],
+    dueDate: ISODate('2026-06-25T18:00:00.000Z')
+  },
+  {
+    title: 'Створити форму авторизації',
+    status: 'in_progress',
+    priority: 'high',
+    tags: [
+      'frontend',
+      'auth'
+    ],
+    dueDate: ISODate('2026-07-01T18:00:00.000Z')
+  },
+  {
+    title: 'Створити форму повідомлення про помилку',
+    status: 'in_progress',
+    priority: 'high',
+    tags: [
+      'bug',
+      'form'
+    ],
+    dueDate: ISODate('2026-07-05T18:00:00.000Z')
+  },
+  {
+    title: 'Додати фільтрацію помилок',
+    status: 'todo',
+    priority: 'medium',
+    tags: [
+      'filter',
+      'search'
+    ],
+    dueDate: ISODate('2026-07-10T18:00:00.000Z')
+  },
+  {
+    title: 'Розробити каталог товарів',
+    status: 'todo',
+    priority: 'medium',
+    tags: [
+      'catalog',
+      'frontend'
+    ],
+    dueDate: ISODate('2026-07-15T18:00:00.000Z')
+  },
+  {
+    title: 'Додати кошик покупок',
+    status: 'review',
+    priority: 'critical',
+    tags: [
+      'cart',
+      'backend'
+    ],
+    dueDate: ISODate('2026-07-20T18:00:00.000Z')
+  }
+]
+
+12. GET /tasks/{id}
+Отримання одного завдання:
+{
+  _id: ObjectId('6a3c3f1a339a45d9b9abc11d'),
+  title: 'Створити структуру бази даних',
+  description: 'Розробити колекції users, projects та tasks з правилами валідації',
+  projectId: ObjectId('6a3c3f1a339a45d9b9abc119'),
+  createdById: ObjectId('6a3c3f1a339a45d9b9abc114'),
+  assigneeId: ObjectId('6a3c3f1a339a45d9b9abc116'),
+  status: 'done',
+  priority: 'high',
+  tags: [
+    'mongodb',
+    'database'
+  ],
+  checklist: [
+    {
+      title: 'Створити users',
+      completed: true
+    },
+    {
+      title: 'Створити projects',
+      completed: true
+    },
+    {
+      title: 'Створити tasks',
+      completed: true
+    }
+  ],
+  dueDate: ISODate('2026-06-25T18:00:00.000Z')
+}
+
+13. GET /tasks?status=in_progress
+[
+  {
+    title: 'Створити форму авторизації',
+    assigneeId: ObjectId('6a3c3f1a339a45d9b9abc117'),
+    status: 'in_progress',
+    priority: 'high'
+  },
+  {
+    title: 'Створити форму повідомлення про помилку',
+    assigneeId: ObjectId('6a3c3f1a339a45d9b9abc117'),
+    status: 'in_progress',
+    priority: 'high'
+  }
+]
+
+14. Завдання високого або критичного пріоритету:
+[
+  {
+    title: 'Додати кошик покупок',
+    status: 'review',
+    priority: 'critical'
+  },
+  {
+    title: 'Створити структуру бази даних',
+    status: 'done',
+    priority: 'high'
+  },
+  {
+    title: 'Створити форму авторизації',
+    status: 'in_progress',
+    priority: 'high'
+  },
+  {
+    title: 'Створити форму повідомлення про помилку',
+    status: 'in_progress',
+    priority: 'high'
+  }
+]
+
+15. GET /tasks з максимальною кількістю фільтрів:
+[
+  {
+    title: 'Створити структуру бази даних',
+    projectId: ObjectId('6a3c3f1a339a45d9b9abc119'),
+    assigneeId: ObjectId('6a3c3f1a339a45d9b9abc116'),
+    status: 'done',
+    priority: 'high',
+    tags: [
+      'mongodb',
+      'database'
+    ],
+    dueDate: ISODate('2026-06-25T18:00:00.000Z')
+  }
+]
+
+16. Завдання зі статусом todo або review:
+[
+  {
+    title: 'Додати кошик покупок',
+    status: 'review',
+    priority: 'critical'
+  },
+  {
+    title: 'Розробити каталог товарів',
+    status: 'todo',
+    priority: 'medium'
+  },
+  {
+    title: 'Додати фільтрацію помилок',
+    status: 'todo',
+    priority: 'medium'
+  }
+]
+
+17. Активні завдання високого пріоритету:
+[
+  {
+    title: 'Створити форму авторизації',
+    status: 'in_progress',
+    priority: 'high'
+  },
+  {
+    title: 'Створити форму повідомлення про помилку',
+    status: 'in_progress',
+    priority: 'high'
+  }
+]
+
+18. Завдання, які не todo і не мають low пріоритет:
+[
+  {
+    title: 'Створити структуру бази даних',
+    status: 'done',
+    priority: 'high'
+  },
+  {
+    title: 'Створити форму авторизації',
+    status: 'in_progress',
+    priority: 'high'
+  },
+  {
+    title: 'Додати кошик покупок',
+    status: 'review',
+    priority: 'critical'
+  },
+  {
+    title: 'Створити форму повідомлення про помилку',
+    status: 'in_progress',
+    priority: 'high'
+  }
+]
+
+19. Завдання, пріоритет яких не low:
+[
+  {
+    title: 'Створити структуру бази даних',
+    priority: 'high'
+  },
+  {
+    title: 'Створити форму авторизації',
+    priority: 'high'
+  },
+  {
+    title: 'Розробити каталог товарів',
+    priority: 'medium'
+  },
+  {
+    title: 'Додати кошик покупок',
+    priority: 'critical'
+  },
+  {
+    title: 'Створити форму повідомлення про помилку',
+    priority: 'high'
+  },
+  {
+    title: 'Додати фільтрацію помилок',
+    priority: 'medium'
+  }
+]
+
+20. Завдання, у яких існує поле assigneeId:
+[
+  {
+    title: 'Підготувати інструкцію користувача',
+    assigneeId: null
+  },
+  {
+    title: 'Перевірити документацію API',
+    assigneeId: ObjectId('6a3c3f1a339a45d9b9abc115')
+  },
+  {
+    title: 'Створити структуру бази даних',
+    assigneeId: ObjectId('6a3c3f1a339a45d9b9abc116')
+  },
+  {
+    title: 'Розробити каталог товарів',
+    assigneeId: ObjectId('6a3c3f1a339a45d9b9abc116')
+  },
+  {
+    title: 'Додати фільтрацію помилок',
+    assigneeId: ObjectId('6a3c3f1a339a45d9b9abc116')
+  },
+  {
+    title: 'Створити форму авторизації',
+    assigneeId: ObjectId('6a3c3f1a339a45d9b9abc117')
+  },
+  {
+    title: 'Створити форму повідомлення про помилку',
+    assigneeId: ObjectId('6a3c3f1a339a45d9b9abc117')
+  },
+  {
+    title: 'Додати кошик покупок',
+    assigneeId: ObjectId('6a3c3f1a339a45d9b9abc118')
+  }
+]
+
+21. Завдання, де dueDate має тип date:
+[
+  {
+    title: 'Створити структуру бази даних',
+    dueDate: ISODate('2026-06-25T18:00:00.000Z')
+  },
+  {
+    title: 'Створити форму авторизації',
+    dueDate: ISODate('2026-07-01T18:00:00.000Z')
+  },
+  {
+    title: 'Розробити каталог товарів',
+    dueDate: ISODate('2026-07-15T18:00:00.000Z')
+  },
+  {
+    title: 'Додати кошик покупок',
+    dueDate: ISODate('2026-07-20T18:00:00.000Z')
+  },
+  {
+    title: 'Створити форму повідомлення про помилку',
+    dueDate: ISODate('2026-07-05T18:00:00.000Z')
+  },
+  {
+    title: 'Додати фільтрацію помилок',
+    dueDate: ISODate('2026-07-10T18:00:00.000Z')
+  },
+  {
+    title: 'Перевірити документацію API',
+    dueDate: ISODate('2026-05-20T18:00:00.000Z')
+  }
+]
+
+22. Завдання з тегом frontend:
+[
+  {
+    title: 'Створити форму авторизації',
+    tags: [
+      'frontend',
+      'auth'
+    ]
+  },
+  {
+    title: 'Розробити каталог товарів',
+    tags: [
+      'catalog',
+      'frontend'
+    ]
+  }
+]
+
+23. Завдання з тегами mongodb і database:
+[
+  {
+    title: 'Створити структуру бази даних',
+    tags: [
+      'mongodb',
+      'database'
+    ]
+  }
+]
+
+24. Завдання, у яких рівно два теги:
+[
+  {
+    title: 'Створити структуру бази даних',
+    tags: [
+      'mongodb',
+      'database'
+    ]
+  },
+  {
+    title: 'Створити форму авторизації',
+    tags: [
+      'frontend',
+      'auth'
+    ]
+  },
+  {
+    title: 'Розробити каталог товарів',
+    tags: [
+      'catalog',
+      'frontend'
+    ]
+  },
+  {
+    title: 'Додати кошик покупок',
+    tags: [
+      'cart',
+      'backend'
+    ]
+  },
+  {
+    title: 'Створити форму повідомлення про помилку',
+    tags: [
+      'bug',
+      'form'
+    ]
+  },
+  {
+    title: 'Додати фільтрацію помилок',
+    tags: [
+      'filter',
+      'search'
+    ]
+  },
+  {
+    title: 'Перевірити документацію API',
+    tags: [
+      'api',
+      'docs'
+    ]
+  },
+  {
+    title: 'Підготувати інструкцію користувача',
+    tags: [
+      'manual',
+      'documentation'
+    ]
+  }
+]
+
+25. Завдання з невиконаним пунктом checklist:
+[
+  {
+    title: 'Створити форму авторизації',
+    checklist: [
+      {
+        title: 'Створити поля форми',
+        completed: true
+      },
+      {
+        title: 'Додати перевірку даних',
+        completed: false
+      }
+    ]
+  },
+  {
+    title: 'Розробити каталог товарів',
+    checklist: [
+      {
+        title: 'Створити картку товару',
+        completed: false
+      },
+      {
+        title: 'Додати список категорій',
+        completed: false
+      }
+    ]
+  },
+  {
+    title: 'Додати кошик покупок',
+    checklist: [
+      {
+        title: 'Додати товар',
+        completed: true
+      },
+      {
+        title: 'Видалити товар',
+        completed: true
+      },
+      {
+        title: 'Порахувати суму',
+        completed: false
+      }
+    ]
+  },
+  {
+    title: 'Створити форму повідомлення про помилку',
+    checklist: [
+      {
+        title: 'Додати назву помилки',
+        completed: true
+      },
+      {
+        title: 'Додати опис',
+        completed: true
+      },
+      {
+        title: 'Додати пріоритет',
+        completed: false
+      }
+    ]
+  },
+  {
+    title: 'Додати фільтрацію помилок',
+    checklist: [
+      {
+        title: 'Фільтр за статусом',
+        completed: false
+      },
+      {
+        title: 'Фільтр за пріоритетом',
+        completed: false
+      }
+    ]
+  }
+]
+
+26. Пошук через dot notation:
+[
+  {
+    title: 'Створити форму авторизації',
+    checklist: [
+      {
+        title: 'Створити поля форми',
+        completed: true
+      },
+      {
+        title: 'Додати перевірку даних',
+        completed: false
+      }
+    ]
+  },
+  {
+    title: 'Розробити каталог товарів',
+    checklist: [
+      {
+        title: 'Створити картку товару',
+        completed: false
+      },
+      {
+        title: 'Додати список категорій',
+        completed: false
+      }
+    ]
+  },
+  {
+    title: 'Додати кошик покупок',
+    checklist: [
+      {
+        title: 'Додати товар',
+        completed: true
+      },
+      {
+        title: 'Видалити товар',
+        completed: true
+      },
+      {
+        title: 'Порахувати суму',
+        completed: false
+      }
+    ]
+  },
+  {
+    title: 'Створити форму повідомлення про помилку',
+    checklist: [
+      {
+        title: 'Додати назву помилки',
+        completed: true
+      },
+      {
+        title: 'Додати опис',
+        completed: true
+      },
+      {
+        title: 'Додати пріоритет',
+        completed: false
+      }
+    ]
+  },
+  {
+    title: 'Додати фільтрацію помилок',
+    checklist: [
+      {
+        title: 'Фільтр за статусом',
+        completed: false
+      },
+      {
+        title: 'Фільтр за пріоритетом',
+        completed: false
+      }
+    ]
+  }
+]
+
+27. Пагінація, сторінка 1:
+[
+  {
+    title: 'Підготувати інструкцію користувача',
+    priority: 'low',
+    dueDate: null
+  },
+  {
+    title: 'Перевірити документацію API',
+    priority: 'low',
+    dueDate: ISODate('2026-05-20T18:00:00.000Z')
+  },
+  {
+    title: 'Створити структуру бази даних',
+    priority: 'high',
+    dueDate: ISODate('2026-06-25T18:00:00.000Z')
+  }
+]
+
+28. Пагінація, сторінка 2:
+[
+  {
+    title: 'Створити форму авторизації',
+    priority: 'high',
+    dueDate: ISODate('2026-07-01T18:00:00.000Z')
+  },
+  {
+    title: 'Створити форму повідомлення про помилку',
+    priority: 'high',
+    dueDate: ISODate('2026-07-05T18:00:00.000Z')
+  },
+  {
+    title: 'Додати фільтрацію помилок',
+    priority: 'medium',
+    dueDate: ISODate('2026-07-10T18:00:00.000Z')
+  }
+]
+
+29. countDocuments:
+Кількість активних проєктів: 2
+Кількість завдань зі статусом done: 3
+
+30. estimatedDocumentCount:
+Орієнтовна загальна кількість завдань: 8
+
+========================================
+Усі GET-запити виконані успішно.
+Aggregation не використовувалась.
+========================================
+Поточна база даних: task_manager_db
+
+========================================
+POST-ЗАПИТИ TASK MANAGER
+========================================
+
+Очищення попередніх тестових документів...
+{
+  acknowledged: true,
+  deletedCount: 0
+}
+{
+  acknowledged: true,
+  deletedCount: 0
+}
+{
+  acknowledged: true,
+  deletedCount: 0
+}
+Попередні тестові документи видалено.
+
+1. POST /users
+Створення нового користувача...
+{
+  acknowledged: true,
+  insertedId: ObjectId('6a3c478e82ca9f0354abc114')
+}
+
+Створений користувач:
+{
+  _id: ObjectId('6a3c478e82ca9f0354abc114'),
+  name: 'Тестовий користувач LAB2',
+  email: '[lab2.post.user@gmail.com](mailto:lab2.post.user@gmail.com)',
+  role: 'user',
+  createdAt: ISODate('2026-06-24T21:09:34.193Z')
+}
+
+Існуючий користувач для зв'язку:
+{
+  _id: ObjectId('6a3c3f1a339a45d9b9abc114'),
+  name: 'Ярослав Ткаченко',
+  role: 'manager'
+}
+
+2. POST /projects
+Створення нового проєкту...
+{
+  acknowledged: true,
+  insertedId: ObjectId('6a3c478e82ca9f0354abc115')
+}
+
+Створений проєкт:
+{
+  _id: ObjectId('6a3c478e82ca9f0354abc115'),
+  title: 'LAB2 POST Тестовий проєкт',
+  description: 'Тимчасовий проєкт, створений для демонстрації POST-запиту в лабораторній роботі №2',
+  ownerId: ObjectId('6a3c478e82ca9f0354abc114'),
+  memberIds: [
+    ObjectId('6a3c478e82ca9f0354abc114'),
+    ObjectId('6a3c3f1a339a45d9b9abc114')
+  ],
+  status: 'planning',
+  createdAt: ISODate('2026-06-24T21:09:34.197Z'),
+  dueDate: ISODate('2026-12-20T18:00:00.000Z')
+}
+
+3. POST /tasks
+Створення нового завдання...
+{
+  acknowledged: true,
+  insertedId: ObjectId('6a3c478e82ca9f0354abc116')
+}
+
+Створене завдання:
+{
+  _id: ObjectId('6a3c478e82ca9f0354abc116'),
+  title: 'LAB2 POST Створити тестове завдання',
+  description: 'Тестове завдання для перевірки операції створення документа через insertOne',
+  projectId: ObjectId('6a3c478e82ca9f0354abc115'),
+  createdById: ObjectId('6a3c478e82ca9f0354abc114'),
+  assigneeId: ObjectId('6a3c3f1a339a45d9b9abc114'),
+  status: 'todo',
+  priority: 'medium',
+  tags: [
+    'lab2',
+    'post',
+    'mongodb'
+  ],
+  checklist: [
+    {
+      title: 'Створити користувача',
+      completed: true
+    },
+    {
+      title: 'Створити проєкт',
+      completed: true
+    },
+    {
+      title: 'Створити завдання',
+      completed: true
+    },
+    {
+      title: 'Перевірити результат',
+      completed: false
+    }
+  ],
+  dueDate: ISODate('2026-11-30T18:00:00.000Z'),
+  createdAt: ISODate('2026-06-24T21:09:34.200Z'),
+  updatedAt: null
+}
+
+4. Перевірка зв'язків між документами:
+Користувач знайдений: true
+Проєкт знайдений: true
+Завдання знайдене: true
+ownerId проєкту відповідає користувачу: true
+projectId завдання відповідає проєкту: true
+createdById завдання відповідає користувачу: true
+
+5. Кількість документів після POST-запитів:
+users: 6
+projects: 5
+tasks: 9
+
+========================================
+POST /users виконано успішно.
+POST /projects виконано успішно.
+POST /tasks виконано успішно.
+Зв'язки між документами перевірені.
+Aggregation не використовувалась.
+========================================
+Поточна база даних: task_manager_db
+
+========================================
+PUT І PATCH ЗАПИТИ TASK MANAGER
+========================================
+
+Тестові документи знайдено.
+{
+  userId: ObjectId('6a3c478e82ca9f0354abc114'),
+  projectId: ObjectId('6a3c478e82ca9f0354abc115'),
+  taskId: ObjectId('6a3c478e82ca9f0354abc116')
+}
+
+1. PUT /tasks/{id}
+Повна заміна тестового завдання...
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+
+Завдання після PUT:
+{
+  _id: ObjectId('6a3c478e82ca9f0354abc116'),
+  title: 'LAB2 PUT Оновлене тестове завдання',
+  description: 'Документ завдання був повністю замінений методом replaceOne',
+  projectId: ObjectId('6a3c478e82ca9f0354abc115'),
+  createdById: ObjectId('6a3c478e82ca9f0354abc114'),
+  assigneeId: ObjectId('6a3c3f1a339a45d9b9abc114'),
+  status: 'in_progress',
+  priority: 'high',
+  tags: [
+    'lab2',
+    'put',
+    'mongodb'
+  ],
+  checklist: [
+    {
+      title: 'Знайти завдання',
+      completed: true
+    },
+    {
+      title: 'Повністю замінити документ',
+      completed: true
+    },
+    {
+      title: 'Перевірити нові дані',
+      completed: false
+    }
+  ],
+  dueDate: ISODate('2026-12-10T18:00:00.000Z'),
+  createdAt: ISODate('2026-06-24T21:09:34.200Z'),
+  updatedAt: ISODate('2026-06-24T21:09:34.215Z')
+}
+
+2. PATCH /users/{id}
+Часткове оновлення користувача...
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+
+Користувач після PATCH:
+{
+  _id: ObjectId('6a3c478e82ca9f0354abc114'),
+  name: 'Оновлений користувач LAB2',
+  email: '[lab2.post.user@gmail.com](mailto:lab2.post.user@gmail.com)',
+  role: 'manager',
+  createdAt: ISODate('2026-06-24T21:09:34.193Z')
+}
+
+3. PATCH /projects/{id}
+Оновлення статусу та дати завершення проєкту...
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+
+Проєкт після PATCH:
+{
+  _id: ObjectId('6a3c478e82ca9f0354abc115'),
+  title: 'LAB2 POST Тестовий проєкт',
+  ownerId: ObjectId('6a3c478e82ca9f0354abc114'),
+  memberIds: [
+    ObjectId('6a3c478e82ca9f0354abc114'),
+    ObjectId('6a3c3f1a339a45d9b9abc114')
+  ],
+  status: 'active',
+  dueDate: ISODate('2026-12-31T18:00:00.000Z')
+}
+
+4. PATCH /tasks
+Оновлення всіх завдань тестового проєкту...
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+
+Завдання тестового проєкту після updateMany:
+[
+  {
+    _id: ObjectId('6a3c478e82ca9f0354abc116'),
+    title: 'LAB2 PUT Оновлене тестове завдання',
+    status: 'in_progress',
+    priority: 'critical',
+    updatedAt: ISODate('2026-06-24T21:09:34.226Z')
+  }
+]
+
+5. findOneAndUpdate
+Оновлення статусу завдання з поверненням нового документа...
+{
+  _id: ObjectId('6a3c478e82ca9f0354abc116'),
+  title: 'LAB2 PUT Оновлене тестове завдання',
+  description: 'Документ завдання був повністю замінений методом replaceOne',
+  projectId: ObjectId('6a3c478e82ca9f0354abc115'),
+  createdById: ObjectId('6a3c478e82ca9f0354abc114'),
+  assigneeId: ObjectId('6a3c3f1a339a45d9b9abc114'),
+  status: 'review',
+  priority: 'critical',
+  tags: [
+    'lab2',
+    'put',
+    'mongodb'
+  ],
+  checklist: [
+    {
+      title: 'Знайти завдання',
+      completed: true
+    },
+    {
+      title: 'Повністю замінити документ',
+      completed: true
+    },
+    {
+      title: 'Перевірити нові дані',
+      completed: false
+    }
+  ],
+  dueDate: ISODate('2026-12-10T18:00:00.000Z'),
+  createdAt: ISODate('2026-06-24T21:09:34.200Z'),
+  updatedAt: ISODate('2026-06-24T21:09:34.229Z')
+}
+
+6. PATCH /users з опцією upsert
+{
+  acknowledged: true,
+  deletedCount: 0
+}
+{
+  acknowledged: true,
+  insertedId: ObjectId('6a3c478e8cb19a309005bac1'),
+  matchedCount: 0,
+  modifiedCount: 0,
+  upsertedCount: 1
+}
+
+Документ, створений через upsert:
+{
+  _id: ObjectId('6a3c478e8cb19a309005bac1'),
+  email: '[lab2.upsert.user@gmail.com](mailto:lab2.upsert.user@gmail.com)',
+  createdAt: ISODate('2026-06-24T21:09:34.229Z'),
+  name: 'Користувач, створений через upsert',
+  role: 'user'
+}
+
+7. Повторний upsert існуючого документа...
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+
+Користувач після повторного upsert:
+{
+  _id: ObjectId('6a3c478e8cb19a309005bac1'),
+  email: '[lab2.upsert.user@gmail.com](mailto:lab2.upsert.user@gmail.com)',
+  createdAt: ISODate('2026-06-24T21:09:34.229Z'),
+  name: 'Оновлений користувач через повторний upsert',
+  role: 'manager'
+}
+
+8. Підсумкова перевірка:
+{
+  user: {
+    name: 'Оновлений користувач LAB2',
+    role: 'manager'
+  },
+  project: {
+    title: 'LAB2 POST Тестовий проєкт',
+    status: 'active',
+    dueDate: ISODate('2026-12-31T18:00:00.000Z')
+  },
+  task: {
+    title: 'LAB2 PUT Оновлене тестове завдання',
+    status: 'review',
+    priority: 'critical',
+    updatedAt: ISODate('2026-06-24T21:09:34.229Z')
+  }
+}
+
+========================================
+PUT /tasks/{id} виконано успішно.
+PATCH /users/{id} виконано успішно.
+PATCH /projects/{id} виконано успішно.
+updateMany виконано успішно.
+findOneAndUpdate виконано успішно.
+Upsert виконано успішно.
+Aggregation не використовувалась.
+========================================
+Поточна база даних: task_manager_db
+
+========================================
+РОБОТА З МАСИВАМИ ТА ВКЛАДЕНИМИ ПОЛЯМИ
+========================================
+
+Тестове завдання знайдено:
+{
+  _id: ObjectId('6a3c478e82ca9f0354abc116'),
+  title: 'LAB2 PUT Оновлене тестове завдання',
+  tags: [
+    'lab2',
+    'put',
+    'mongodb'
+  ],
+  checklist: [
+    {
+      title: 'Знайти завдання',
+      completed: true
+    },
+    {
+      title: 'Повністю замінити документ',
+      completed: true
+    },
+    {
+      title: 'Перевірити нові дані',
+      completed: false
+    }
+  ]
+}
+
+Відновлення початкового стану масивів...
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+
+Початковий стан:
+{
+  _id: ObjectId('6a3c478e82ca9f0354abc116'),
+  title: 'LAB2 PUT Оновлене тестове завдання',
+  tags: [
+    'lab2',
+    'put',
+    'mongodb'
+  ],
+  checklist: [
+    {
+      title: 'Знайти завдання',
+      completed: true
+    },
+    {
+      title: 'Повністю замінити документ',
+      completed: true
+    },
+    {
+      title: 'Перевірити нові дані',
+      completed: false
+    }
+  ]
+}
+
+1. Оператор $push
+Додавання тега arrays...
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+{
+  _id: ObjectId('6a3c478e82ca9f0354abc116'),
+  title: 'LAB2 PUT Оновлене тестове завдання',
+  tags: [
+    'lab2',
+    'put',
+    'mongodb',
+    'arrays'
+  ]
+}
+
+2. Оператори $push і $each
+Додавання декількох тегів...
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+{
+  _id: ObjectId('6a3c478e82ca9f0354abc116'),
+  title: 'LAB2 PUT Оновлене тестове завдання',
+  tags: [
+    'lab2',
+    'put',
+    'mongodb',
+    'arrays',
+    'nested',
+    'update'
+  ]
+}
+
+3. Оператор $addToSet
+Спроба повторно додати тег mongodb...
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 0,
+  upsertedCount: 0
+}
+Тег mongodb не дублюється, оскільки вже існує у масиві.
+{
+  _id: ObjectId('6a3c478e82ca9f0354abc116'),
+  title: 'LAB2 PUT Оновлене тестове завдання',
+  tags: [
+    'lab2',
+    'put',
+    'mongodb',
+    'arrays',
+    'nested',
+    'update'
+  ]
+}
+
+4. Оператори $addToSet і $each
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+{
+  _id: ObjectId('6a3c478e82ca9f0354abc116'),
+  title: 'LAB2 PUT Оновлене тестове завдання',
+  tags: [
+    'lab2',
+    'put',
+    'mongodb',
+    'arrays',
+    'nested',
+    'update',
+    'operators',
+    'validation'
+  ]
+}
+
+5. Оператор $pop
+Видалення останнього тега...
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+{
+  _id: ObjectId('6a3c478e82ca9f0354abc116'),
+  title: 'LAB2 PUT Оновлене тестове завдання',
+  tags: [
+    'lab2',
+    'put',
+    'mongodb',
+    'arrays',
+    'nested',
+    'update',
+    'operators'
+  ]
+}
+
+6. Оператор $pull
+Видалення тега update...
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+{
+  _id: ObjectId('6a3c478e82ca9f0354abc116'),
+  title: 'LAB2 PUT Оновлене тестове завдання',
+  tags: [
+    'lab2',
+    'put',
+    'mongodb',
+    'arrays',
+    'nested',
+    'operators'
+  ]
+}
+
+7. Додавання нового об'єкта до checklist...
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+{
+  _id: ObjectId('6a3c478e82ca9f0354abc116'),
+  title: 'LAB2 PUT Оновлене тестове завдання',
+  checklist: [
+    {
+      title: 'Знайти завдання',
+      completed: true
+    },
+    {
+      title: 'Повністю замінити документ',
+      completed: true
+    },
+    {
+      title: 'Перевірити нові дані',
+      completed: false
+    },
+    {
+      title: 'Оформити скріншот результату',
+      completed: false
+    }
+  ]
+}
+
+8. Dot notation
+Оновлення першого елемента checklist...
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+{
+  _id: ObjectId('6a3c478e82ca9f0354abc116'),
+  title: 'LAB2 PUT Оновлене тестове завдання',
+  checklist: [
+    {
+      title: 'Знайти завдання',
+      completed: false
+    },
+    {
+      title: 'Повністю замінити документ',
+      completed: true
+    },
+    {
+      title: 'Перевірити нові дані',
+      completed: false
+    },
+    {
+      title: 'Оформити скріншот результату',
+      completed: false
+    }
+  ]
+}
+
+9. Позиційний оператор $
+Оновлення пункту Перевірити нові дані...
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+{
+  _id: ObjectId('6a3c478e82ca9f0354abc116'),
+  title: 'LAB2 PUT Оновлене тестове завдання',
+  checklist: [
+    {
+      title: 'Знайти завдання',
+      completed: false
+    },
+    {
+      title: 'Повністю замінити документ',
+      completed: true
+    },
+    {
+      title: 'Перевірити нові дані',
+      completed: true
+    },
+    {
+      title: 'Оформити скріншот результату',
+      completed: false
+    }
+  ]
+}
+
+10. Оператор $[]
+Встановлення completed = false для всіх пунктів...
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+{
+  _id: ObjectId('6a3c478e82ca9f0354abc116'),
+  title: 'LAB2 PUT Оновлене тестове завдання',
+  checklist: [
+    {
+      title: 'Знайти завдання',
+      completed: false
+    },
+    {
+      title: 'Повністю замінити документ',
+      completed: false
+    },
+    {
+      title: 'Перевірити нові дані',
+      completed: false
+    },
+    {
+      title: 'Оформити скріншот результату',
+      completed: false
+    }
+  ]
+}
+
+11. Опція arrayFilters
+Позначення вибраних пунктів як виконаних...
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+{
+  _id: ObjectId('6a3c478e82ca9f0354abc116'),
+  title: 'LAB2 PUT Оновлене тестове завдання',
+  checklist: [
+    {
+      title: 'Знайти завдання',
+      completed: true
+    },
+    {
+      title: 'Повністю замінити документ',
+      completed: true
+    },
+    {
+      title: 'Перевірити нові дані',
+      completed: false
+    },
+    {
+      title: 'Оформити скріншот результату',
+      completed: false
+    }
+  ]
+}
+
+12. Видалення об'єкта з checklist через $pull...
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+{
+  _id: ObjectId('6a3c478e82ca9f0354abc116'),
+  title: 'LAB2 PUT Оновлене тестове завдання',
+  checklist: [
+    {
+      title: 'Знайти завдання',
+      completed: true
+    },
+    {
+      title: 'Повністю замінити документ',
+      completed: true
+    },
+    {
+      title: 'Перевірити нові дані',
+      completed: false
+    }
+  ]
+}
+
+13. Фінальний стан масивів:
+{
+  _id: ObjectId('6a3c478e82ca9f0354abc116'),
+  title: 'LAB2 PUT Оновлене тестове завдання',
+  tags: [
+    'lab2',
+    'put',
+    'mongodb',
+    'arrays',
+    'nested',
+    'operators'
+  ],
+  checklist: [
+    {
+      title: 'Знайти завдання',
+      completed: true
+    },
+    {
+      title: 'Повністю замінити документ',
+      completed: true
+    },
+    {
+      title: 'Перевірити нові дані',
+      completed: false
+    }
+  ],
+  updatedAt: null
+}
+
+Кількість тегів: 6
+Кількість пунктів checklist: 3
+
+========================================
+$push виконано успішно.
+$each виконано успішно.
+$addToSet виконано успішно.
+$pop виконано успішно.
+$pull виконано успішно.
+Позиційний оператор $ виконано успішно.
+Оператор $[] виконано успішно.
+arrayFilters виконано успішно.
+Aggregation не використовувалась.
+========================================
+Поточна база даних: task_manager_db
+
+========================================
+ВИДАЛЕННЯ ДОКУМЕНТІВ ТА BULKWRITE
+========================================
+
+1. Створення тимчасової колекції lab2_examples...
+{
+  ok: 1
+}
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6a3c478e82ca9f0354abc117'),
+    '1': ObjectId('6a3c478e82ca9f0354abc118'),
+    '2': ObjectId('6a3c478e82ca9f0354abc119'),
+    '3': ObjectId('6a3c478e82ca9f0354abc11a'),
+    '4': ObjectId('6a3c478e82ca9f0354abc11b')
+  }
+}
+Документів у lab2_examples: 5
+
+2. Метод deleteOne()
+Видалення документа LAB2 Example 1...
+{
+  acknowledged: true,
+  deletedCount: 1
+}
+Документів після deleteOne: 4
+
+3. Метод deleteMany()
+Видалення документів з type = delete-many...
+{
+  acknowledged: true,
+  deletedCount: 2
+}
+Документів після deleteMany: 2
+
+4. Метод findOneAndDelete()
+Видалення та повернення документа LAB2 Example 2...
+
+Видалений документ:
+{
+  _id: ObjectId('6a3c478e82ca9f0354abc118'),
+  name: 'LAB2 Example 2',
+  type: 'temporary',
+  progress: 20,
+  active: true
+}
+Документів після findOneAndDelete: 1
+
+5. Метод bulkWrite()
+Групове додавання, оновлення та видалення документів...
+{
+  acknowledged: true,
+  insertedCount: 2,
+  insertedIds: {
+    '0': ObjectId('6a3c478e82ca9f0354abc11c'),
+    '1': ObjectId('6a3c478e82ca9f0354abc11d')
+  },
+  matchedCount: 4,
+  modifiedCount: 4,
+  deletedCount: 1,
+  upsertedCount: 0,
+  upsertedIds: {}
+}
+
+Документи після bulkWrite:
+[
+  {
+    _id: ObjectId('6a3c478e82ca9f0354abc11c'),
+    name: 'LAB2 Bulk Replaced',
+    type: 'bulk-replaced',
+    progress: 100,
+    active: true
+  },
+  {
+    _id: ObjectId('6a3c478e82ca9f0354abc119'),
+    name: 'LAB2 Example 3',
+    type: 'temporary',
+    progress: 40,
+    active: true
+  }
+]
+
+6. Перевірка результатів bulkWrite:
+Додано документів: 2
+Зіставлено документів для оновлення: 4
+Оновлено документів: 4
+Видалено документів: 1
+
+7. Видалення пов'язаних документів Task Manager
+
+Спочатку видаляємо завдання тестового проєкту...
+{
+  acknowledged: true,
+  deletedCount: 1
+}
+
+Потім видаляємо проєкт через findOneAndDelete...
+{
+  _id: ObjectId('6a3c478e82ca9f0354abc115'),
+  title: 'LAB2 POST Тестовий проєкт',
+  description: 'Тимчасовий проєкт, створений для демонстрації POST-запиту в лабораторній роботі №2',
+  ownerId: ObjectId('6a3c478e82ca9f0354abc114'),
+  memberIds: [
+    ObjectId('6a3c478e82ca9f0354abc114'),
+    ObjectId('6a3c3f1a339a45d9b9abc114')
+  ],
+  status: 'active',
+  createdAt: ISODate('2026-06-24T21:09:34.197Z'),
+  dueDate: ISODate('2026-12-31T18:00:00.000Z')
+}
+
+Після проєкту видаляємо тестового користувача...
+{
+  acknowledged: true,
+  deletedCount: 1
+}
+
+8. Видалення користувача, створеного через upsert...
+{
+  acknowledged: true,
+  deletedCount: 1
+}
+
+9. Перевірка видалення тестових документів:
+Тестових користувачів: 0
+Тестових проєктів: 0
+Тестових завдань: 0
+
+10. Очищення тимчасової колекції...
+{
+  acknowledged: true,
+  deletedCount: 2
+}
+Документів після очищення: 0
+
+Видалення колекції lab2_examples:
+true
+
+========================================
+deleteOne виконано успішно.
+deleteMany виконано успішно.
+findOneAndDelete виконано успішно.
+bulkWrite виконано успішно.
+Пов'язані документи видалені у правильному порядку.
+Aggregation не використовувалась.
+========================================
+Поточна база даних: task_manager_db
+
+========================================
+ДОДАТКОВІ ТЕОРЕТИЧНІ ПРИКЛАДИ
+========================================
+
+1. Створення колекції lab2_theory_examples...
+{
+  ok: 1
+}
+
+2. Додавання тестових документів...
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6a3c478e82ca9f0354abc11e'),
+    '1': ObjectId('6a3c478e82ca9f0354abc11f'),
+    '2': ObjectId('6a3c478e82ca9f0354abc120'),
+    '3': ObjectId('6a3c478e82ca9f0354abc121')
+  }
+}
+Документів створено: 4
+
+3. Оператори $gt і $lt
+Документи, де 50 < score < 90:
+[
+  {
+    name: 'Theory Example A',
+    score: 60
+  },
+  {
+    name: 'Theory Example B',
+    score: 80
+  }
+]
+
+4. Оператори модифікації полів
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+
+Документ після оновлення:
+{
+  _id: ObjectId('6a3c478e82ca9f0354abc11e'),
+  name: 'Theory Example A',
+  score: 65,
+  estimatedHours: 20,
+  tags: [
+    'mongodb',
+    'javascript',
+    'backend'
+  ],
+  active: false,
+  createdAt: ISODate('2026-06-01T09:00:00.000Z'),
+  updatedAt: ISODate('2026-06-24T21:09:34.343Z'),
+  workCategory: 'development'
+}
+
+5. Перевірка оператора $exists
+Документи, у яких oldField більше не існує:
+[
+  {
+    name: 'Theory Example A'
+  }
+]
+
+6. Перевірка оператора $type
+Документи, де score має числовий тип:
+[
+  {
+    name: 'Theory Example A',
+    score: 65
+  },
+  {
+    name: 'Theory Example B',
+    score: 80
+  },
+  {
+    name: 'Theory Example C',
+    score: 40
+  },
+  {
+    name: 'Theory Example D',
+    score: 95
+  }
+]
+
+7. Метод findOneAndReplace()
+Повна заміна документа Theory Example B...
+
+Документ після findOneAndReplace:
+{
+  _id: ObjectId('6a3c478e82ca9f0354abc11f'),
+  name: 'Theory Example B Replaced',
+  category: 'quality-assurance',
+  score: 100,
+  estimatedHours: 25,
+  tags: [
+    'qa',
+    'testing',
+    'mongodb'
+  ],
+  active: true,
+  createdAt: ISODate('2026-06-05T10:00:00.000Z'),
+  updatedAt: ISODate('2026-06-24T21:09:34.346Z')
+}
+
+8. Оператор $pop зі значенням -1
+Видалення першого тега Theory Example D...
+
+Масив до видалення:
+{
+  name: 'Theory Example D',
+  tags: [
+    'ui',
+    'ux',
+    'prototype'
+  ]
+}
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+
+Масив після видалення:
+{
+  name: 'Theory Example D',
+  tags: [
+    'ux',
+    'prototype'
+  ]
+}
+
+9. Метод findAndModify()
+Це застарілий універсальний метод.
+
+Документ після findAndModify:
+{
+  _id: ObjectId('6a3c478e82ca9f0354abc120'),
+  name: 'Theory Example C',
+  category: 'documentation',
+  score: 50,
+  estimatedHours: 5,
+  oldField: 'legacy field',
+  tags: [
+    'docs',
+    'api',
+    'manual'
+  ],
+  active: false,
+  createdAt: ISODate('2026-06-03T11:00:00.000Z'),
+  updatedAt: ISODate('2026-06-24T21:09:34.354Z')
+}
+
+10. Фінальний стан документів:
+[
+  {
+    _id: ObjectId('6a3c478e82ca9f0354abc11e'),
+    name: 'Theory Example A',
+    score: 65,
+    estimatedHours: 20,
+    tags: [
+      'mongodb',
+      'javascript',
+      'backend'
+    ],
+    active: false,
+    createdAt: ISODate('2026-06-01T09:00:00.000Z'),
+    updatedAt: ISODate('2026-06-24T21:09:34.343Z'),
+    workCategory: 'development'
+  },
+  {
+    _id: ObjectId('6a3c478e82ca9f0354abc11f'),
+    name: 'Theory Example B Replaced',
+    category: 'quality-assurance',
+    score: 100,
+    estimatedHours: 25,
+    tags: [
+      'qa',
+      'testing',
+      'mongodb'
+    ],
+    active: true,
+    createdAt: ISODate('2026-06-05T10:00:00.000Z'),
+    updatedAt: ISODate('2026-06-24T21:09:34.346Z')
+  },
+  {
+    _id: ObjectId('6a3c478e82ca9f0354abc120'),
+    name: 'Theory Example C',
+    category: 'documentation',
+    score: 50,
+    estimatedHours: 5,
+    oldField: 'legacy field',
+    tags: [
+      'docs',
+      'api',
+      'manual'
+    ],
+    active: false,
+    createdAt: ISODate('2026-06-03T11:00:00.000Z'),
+    updatedAt: ISODate('2026-06-24T21:09:34.354Z')
+  },
+  {
+    _id: ObjectId('6a3c478e82ca9f0354abc121'),
+    name: 'Theory Example D',
+    category: 'design',
+    score: 95,
+    estimatedHours: 20,
+    oldField: 'remove later',
+    tags: [
+      'ux',
+      'prototype'
+    ],
+    active: true,
+    createdAt: ISODate('2026-06-04T12:00:00.000Z')
+  }
+]
+
+11. Очищення тимчасової колекції...
+{
+  acknowledged: true,
+  deletedCount: 4
+}
+Документів після очищення: 0
+
+Видалення колекції lab2_theory_examples:
+true
+
+========================================
+$gt і $lt виконано успішно.
+$inc виконано успішно.
+$mul виконано успішно.
+$unset виконано успішно.
+$rename виконано успішно.
+$currentDate виконано успішно.
+findOneAndReplace виконано успішно.
+$pop зі значенням -1 виконано успішно.
+Aggregation не використовувалась.
+========================================

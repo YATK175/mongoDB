@@ -1,0 +1,1834 @@
+Поточна база даних: task_manager_db
+
+========================================
+AGGREGATION PIPELINE ТА LOOKUP
+========================================
+
+1. GET /tasks/details
+Завдання разом із проєктами та користувачами:
+[
+  {
+    priority: 'low',
+    tags: [
+      'manual',
+      'documentation'
+    ],
+    dueDate: null,
+    checklistTotal: 3,
+    checklistCompleted: 3,
+    isOverdue: false,
+    taskTitle: 'Підготувати інструкцію користувача',
+    taskStatus: 'done',
+    projectTitle: 'Портал документації',
+    projectStatus: 'completed',
+    assigneeName: 'Виконавця не призначено',
+    creatorName: 'Олена Петренко'
+  },
+  {
+    priority: 'low',
+    tags: [
+      'api',
+      'docs'
+    ],
+    dueDate: ISODate('2026-05-20T18:00:00.000Z'),
+    checklistTotal: 2,
+    checklistCompleted: 2,
+    isOverdue: false,
+    taskTitle: 'Перевірити документацію API',
+    taskStatus: 'done',
+    projectTitle: 'Портал документації',
+    projectStatus: 'completed',
+    assigneeName: 'Анна Коваленко',
+    creatorName: 'Олена Петренко'
+  },
+  {
+    priority: 'high',
+    tags: [
+      'mongodb',
+      'database'
+    ],
+    dueDate: ISODate('2026-06-25T18:00:00.000Z'),
+    checklistTotal: 3,
+    checklistCompleted: 3,
+    isOverdue: false,
+    taskTitle: 'Створити структуру бази даних',
+    taskStatus: 'done',
+    projectTitle: 'Система керування завданнями',
+    projectStatus: 'active',
+    assigneeName: 'Олексій Бондаренко',
+    creatorName: 'Ярослав Ткаченко'
+  },
+  {
+    priority: 'high',
+    tags: [
+      'frontend',
+      'auth'
+    ],
+    dueDate: ISODate('2026-07-01T18:00:00.000Z'),
+    checklistTotal: 2,
+    checklistCompleted: 1,
+    isOverdue: false,
+    taskTitle: 'Створити форму авторизації',
+    taskStatus: 'in_progress',
+    projectTitle: 'Система керування завданнями',
+    projectStatus: 'active',
+    assigneeName: 'Марія Мельник',
+    creatorName: 'Ярослав Ткаченко'
+  },
+  {
+    priority: 'high',
+    tags: [
+      'bug',
+      'form'
+    ],
+    dueDate: ISODate('2026-07-05T18:00:00.000Z'),
+    checklistTotal: 3,
+    checklistCompleted: 2,
+    isOverdue: false,
+    taskTitle: 'Створити форму повідомлення про помилку',
+    taskStatus: 'in_progress',
+    projectTitle: 'Система обліку помилок',
+    projectStatus: 'active',
+    assigneeName: 'Марія Мельник',
+    creatorName: 'Ярослав Ткаченко'
+  },
+  {
+    priority: 'medium',
+    tags: [
+      'filter',
+      'search'
+    ],
+    dueDate: ISODate('2026-07-10T18:00:00.000Z'),
+    checklistTotal: 2,
+    checklistCompleted: 0,
+    isOverdue: false,
+    taskTitle: 'Додати фільтрацію помилок',
+    taskStatus: 'todo',
+    projectTitle: 'Система обліку помилок',
+    projectStatus: 'active',
+    assigneeName: 'Олексій Бондаренко',
+    creatorName: 'Анна Коваленко'
+  },
+  {
+    priority: 'medium',
+    tags: [
+      'catalog',
+      'frontend'
+    ],
+    dueDate: ISODate('2026-07-15T18:00:00.000Z'),
+    checklistTotal: 2,
+    checklistCompleted: 0,
+    isOverdue: false,
+    taskTitle: 'Розробити каталог товарів',
+    taskStatus: 'todo',
+    projectTitle: 'Інтернет-магазин',
+    projectStatus: 'planning',
+    assigneeName: 'Олексій Бондаренко',
+    creatorName: 'Анна Коваленко'
+  },
+  {
+    priority: 'critical',
+    tags: [
+      'cart',
+      'backend'
+    ],
+    dueDate: ISODate('2026-07-20T18:00:00.000Z'),
+    checklistTotal: 3,
+    checklistCompleted: 2,
+    isOverdue: false,
+    taskTitle: 'Додати кошик покупок',
+    taskStatus: 'review',
+    projectTitle: 'Інтернет-магазин',
+    projectStatus: 'planning',
+    assigneeName: 'Олена Петренко',
+    creatorName: 'Анна Коваленко'
+  }
+]
+
+2. GET /projects/{id}/details
+Повна інформація про проєкт:
+[
+  {
+    title: 'Система керування завданнями',
+    description: 'Вебсистема для створення проєктів та керування командними завданнями',
+    status: 'active',
+    createdAt: ISODate('2026-02-01T09:00:00.000Z'),
+    dueDate: ISODate('2026-07-30T18:00:00.000Z'),
+    owner: {
+      name: 'Ярослав Ткаченко',
+      email: 'yaroslav.tkachenko@gmail.com',
+      role: 'manager'
+    },
+    membersCount: 3,
+    tasksCount: 2,
+    completedTasksCount: 1,
+    progressPercent: 50,
+    members: [
+      {
+        name: 'Ярослав Ткаченко',
+        email: 'yaroslav.tkachenko@gmail.com',
+        role: 'manager'
+      },
+      {
+        name: 'Олексій Бондаренко',
+        email: 'oleksii.bondarenko@gmail.com',
+        role: 'user'
+      },
+      {
+        name: 'Марія Мельник',
+        email: 'maria.melnyk@gmail.com',
+        role: 'user'
+      }
+    ]
+  }
+]
+
+3. GET /tasks/statistics
+Статистика завдань за статусами:
+[
+  {
+    tasksCount: 3,
+    priorities: [
+      'high',
+      'low'
+    ],
+    taskTitles: [
+      'Перевірити документацію API',
+      'Підготувати інструкцію користувача',
+      'Створити структуру бази даних'
+    ],
+    earliestCreatedAt: ISODate('2026-05-10T09:00:00.000Z'),
+    latestCreatedAt: ISODate('2026-06-20T09:00:00.000Z'),
+    firstTask: 'Перевірити документацію API',
+    lastTask: 'Створити структуру бази даних',
+    status: 'done'
+  },
+  {
+    tasksCount: 2,
+    priorities: [
+      'high'
+    ],
+    taskTitles: [
+      'Створити форму повідомлення про помилку',
+      'Створити форму авторизації'
+    ],
+    earliestCreatedAt: ISODate('2026-06-19T13:00:00.000Z'),
+    latestCreatedAt: ISODate('2026-06-21T10:00:00.000Z'),
+    firstTask: 'Створити форму повідомлення про помилку',
+    lastTask: 'Створити форму авторизації',
+    status: 'in_progress'
+  },
+  {
+    tasksCount: 2,
+    priorities: [
+      'medium'
+    ],
+    taskTitles: [
+      'Розробити каталог товарів',
+      'Додати фільтрацію помилок'
+    ],
+    earliestCreatedAt: ISODate('2026-06-22T11:00:00.000Z'),
+    latestCreatedAt: ISODate('2026-06-23T09:00:00.000Z'),
+    firstTask: 'Розробити каталог товарів',
+    lastTask: 'Додати фільтрацію помилок',
+    status: 'todo'
+  },
+  {
+    tasksCount: 1,
+    priorities: [
+      'critical'
+    ],
+    taskTitles: [
+      'Додати кошик покупок'
+    ],
+    earliestCreatedAt: ISODate('2026-06-20T12:00:00.000Z'),
+    latestCreatedAt: ISODate('2026-06-20T12:00:00.000Z'),
+    firstTask: 'Додати кошик покупок',
+    lastTask: 'Додати кошик покупок',
+    status: 'review'
+  }
+]
+
+4. GET /tags/statistics
+Найчастіше використані теги:
+[
+  {
+    usageCount: 2,
+    tasks: [
+      'Створити форму авторизації',
+      'Розробити каталог товарів'
+    ],
+    tag: 'frontend'
+  },
+  {
+    usageCount: 1,
+    tasks: [
+      'Перевірити документацію API'
+    ],
+    tag: 'api'
+  },
+  {
+    usageCount: 1,
+    tasks: [
+      'Створити форму авторизації'
+    ],
+    tag: 'auth'
+  },
+  {
+    usageCount: 1,
+    tasks: [
+      'Додати кошик покупок'
+    ],
+    tag: 'backend'
+  },
+  {
+    usageCount: 1,
+    tasks: [
+      'Створити форму повідомлення про помилку'
+    ],
+    tag: 'bug'
+  },
+  {
+    usageCount: 1,
+    tasks: [
+      'Додати кошик покупок'
+    ],
+    tag: 'cart'
+  },
+  {
+    usageCount: 1,
+    tasks: [
+      'Розробити каталог товарів'
+    ],
+    tag: 'catalog'
+  },
+  {
+    usageCount: 1,
+    tasks: [
+      'Створити структуру бази даних'
+    ],
+    tag: 'database'
+  },
+  {
+    usageCount: 1,
+    tasks: [
+      'Перевірити документацію API'
+    ],
+    tag: 'docs'
+  },
+  {
+    usageCount: 1,
+    tasks: [
+      'Підготувати інструкцію користувача'
+    ],
+    tag: 'documentation'
+  }
+]
+
+5. GET /users/workload
+Завантаженість користувачів:
+[
+  {
+    name: 'Олексій Бондаренко',
+    email: 'oleksii.bondarenko@gmail.com',
+    role: 'user',
+    totalAssignedTasks: 3,
+    completedTasks: 1,
+    activeTasks: 2
+  },
+  {
+    name: 'Марія Мельник',
+    email: 'maria.melnyk@gmail.com',
+    role: 'user',
+    totalAssignedTasks: 2,
+    completedTasks: 0,
+    activeTasks: 2
+  },
+  {
+    name: 'Анна Коваленко',
+    email: 'anna.kovalenko@gmail.com',
+    role: 'manager',
+    totalAssignedTasks: 1,
+    completedTasks: 1,
+    activeTasks: 0
+  },
+  {
+    name: 'Олена Петренко',
+    email: 'olena.petrenko@gmail.com',
+    role: 'admin',
+    totalAssignedTasks: 1,
+    completedTasks: 0,
+    activeTasks: 1
+  },
+  {
+    name: 'Ярослав Ткаченко',
+    email: 'yaroslav.tkachenko@gmail.com',
+    role: 'manager',
+    totalAssignedTasks: 0,
+    completedTasks: 0,
+    activeTasks: 0
+  }
+]
+
+6. Підрахунок активних завдань через $count:
+[
+  {
+    activeTasksCount: 5
+  }
+]
+
+========================================
+$match виконано успішно.
+$lookup виконано успішно.
+$unwind виконано успішно.
+$addFields виконано успішно.
+$group виконано успішно.
+$project виконано успішно.
+$sort і $limit виконано успішно.
+$count виконано успішно.
+Aggregation Pipeline виконано успішно.
+========================================
+Поточна база даних: task_manager_db
+
+========================================
+ПАГІНАЦІЯ ЧЕРЕЗ $facet
+========================================
+
+1. GET /tasks?page=1&limit=3
+[
+  {
+    data: [
+      {
+        _id: ObjectId('6a3c3f1a339a45d9b9abc124'),
+        title: 'Підготувати інструкцію користувача',
+        status: 'done',
+        priority: 'low',
+        tags: [
+          'manual',
+          'documentation'
+        ],
+        dueDate: null,
+        createdAt: ISODate('2026-05-15T10:00:00.000Z'),
+        checklistTotal: 3,
+        checklistCompleted: 3,
+        projectTitle: 'Портал документації',
+        assigneeName: 'Виконавця не призначено'
+      },
+      {
+        _id: ObjectId('6a3c3f1a339a45d9b9abc123'),
+        title: 'Перевірити документацію API',
+        status: 'done',
+        priority: 'low',
+        tags: [
+          'api',
+          'docs'
+        ],
+        dueDate: ISODate('2026-05-20T18:00:00.000Z'),
+        createdAt: ISODate('2026-05-10T09:00:00.000Z'),
+        checklistTotal: 2,
+        checklistCompleted: 2,
+        projectTitle: 'Портал документації',
+        assigneeName: 'Анна Коваленко'
+      },
+      {
+        _id: ObjectId('6a3c3f1a339a45d9b9abc11d'),
+        title: 'Створити структуру бази даних',
+        status: 'done',
+        priority: 'high',
+        tags: [
+          'mongodb',
+          'database'
+        ],
+        dueDate: ISODate('2026-06-25T18:00:00.000Z'),
+        createdAt: ISODate('2026-06-20T09:00:00.000Z'),
+        checklistTotal: 3,
+        checklistCompleted: 3,
+        projectTitle: 'Система керування завданнями',
+        assigneeName: 'Олексій Бондаренко'
+      }
+    ],
+    statusStatistics: [
+      {
+        count: 3,
+        status: 'done'
+      },
+      {
+        count: 2,
+        status: 'in_progress'
+      },
+      {
+        count: 2,
+        status: 'todo'
+      },
+      {
+        count: 1,
+        status: 'review'
+      }
+    ],
+    totalCount: 8,
+    page: 1,
+    pageSize: 3,
+    totalPages: 3
+  }
+]
+
+2. GET /tasks?page=2&limit=3
+[
+  {
+    data: [
+      {
+        _id: ObjectId('6a3c3f1a339a45d9b9abc11e'),
+        title: 'Створити форму авторизації',
+        status: 'in_progress',
+        priority: 'high',
+        tags: [
+          'frontend',
+          'auth'
+        ],
+        dueDate: ISODate('2026-07-01T18:00:00.000Z'),
+        createdAt: ISODate('2026-06-21T10:00:00.000Z'),
+        checklistTotal: 2,
+        checklistCompleted: 1,
+        projectTitle: 'Система керування завданнями',
+        assigneeName: 'Марія Мельник'
+      },
+      {
+        _id: ObjectId('6a3c3f1a339a45d9b9abc121'),
+        title: 'Створити форму повідомлення про помилку',
+        status: 'in_progress',
+        priority: 'high',
+        tags: [
+          'bug',
+          'form'
+        ],
+        dueDate: ISODate('2026-07-05T18:00:00.000Z'),
+        createdAt: ISODate('2026-06-19T13:00:00.000Z'),
+        checklistTotal: 3,
+        checklistCompleted: 2,
+        projectTitle: 'Система обліку помилок',
+        assigneeName: 'Марія Мельник'
+      },
+      {
+        _id: ObjectId('6a3c3f1a339a45d9b9abc122'),
+        title: 'Додати фільтрацію помилок',
+        status: 'todo',
+        priority: 'medium',
+        tags: [
+          'filter',
+          'search'
+        ],
+        dueDate: ISODate('2026-07-10T18:00:00.000Z'),
+        createdAt: ISODate('2026-06-23T09:00:00.000Z'),
+        checklistTotal: 2,
+        checklistCompleted: 0,
+        projectTitle: 'Система обліку помилок',
+        assigneeName: 'Олексій Бондаренко'
+      }
+    ],
+    statusStatistics: [
+      {
+        count: 3,
+        status: 'done'
+      },
+      {
+        count: 2,
+        status: 'in_progress'
+      },
+      {
+        count: 2,
+        status: 'todo'
+      },
+      {
+        count: 1,
+        status: 'review'
+      }
+    ],
+    totalCount: 8,
+    page: 2,
+    pageSize: 3,
+    totalPages: 3
+  }
+]
+
+3. GET /tasks?page=1&limit=3&priority=high,critical
+[
+  {
+    data: [
+      {
+        _id: ObjectId('6a3c3f1a339a45d9b9abc11d'),
+        title: 'Створити структуру бази даних',
+        status: 'done',
+        priority: 'high',
+        tags: [
+          'mongodb',
+          'database'
+        ],
+        dueDate: ISODate('2026-06-25T18:00:00.000Z'),
+        createdAt: ISODate('2026-06-20T09:00:00.000Z'),
+        checklistTotal: 3,
+        checklistCompleted: 3,
+        projectTitle: 'Система керування завданнями',
+        assigneeName: 'Олексій Бондаренко'
+      },
+      {
+        _id: ObjectId('6a3c3f1a339a45d9b9abc11e'),
+        title: 'Створити форму авторизації',
+        status: 'in_progress',
+        priority: 'high',
+        tags: [
+          'frontend',
+          'auth'
+        ],
+        dueDate: ISODate('2026-07-01T18:00:00.000Z'),
+        createdAt: ISODate('2026-06-21T10:00:00.000Z'),
+        checklistTotal: 2,
+        checklistCompleted: 1,
+        projectTitle: 'Система керування завданнями',
+        assigneeName: 'Марія Мельник'
+      },
+      {
+        _id: ObjectId('6a3c3f1a339a45d9b9abc121'),
+        title: 'Створити форму повідомлення про помилку',
+        status: 'in_progress',
+        priority: 'high',
+        tags: [
+          'bug',
+          'form'
+        ],
+        dueDate: ISODate('2026-07-05T18:00:00.000Z'),
+        createdAt: ISODate('2026-06-19T13:00:00.000Z'),
+        checklistTotal: 3,
+        checklistCompleted: 2,
+        projectTitle: 'Система обліку помилок',
+        assigneeName: 'Марія Мельник'
+      }
+    ],
+    statusStatistics: [
+      {
+        count: 2,
+        status: 'in_progress'
+      },
+      {
+        count: 1,
+        status: 'done'
+      },
+      {
+        count: 1,
+        status: 'review'
+      }
+    ],
+    totalCount: 4,
+    page: 1,
+    pageSize: 3,
+    totalPages: 2
+  }
+]
+
+4. Перевірка метаданих пагінації:
+Поточна сторінка: 1
+Розмір сторінки: 3
+Загальна кількість документів: 8
+Загальна кількість сторінок: 3
+Документів на поточній сторінці: 3
+
+5. GET /projects?page=1&limit=2
+[
+  {
+    data: [
+      {
+        _id: ObjectId('6a3c3f1a339a45d9b9abc11c'),
+        title: 'Портал документації',
+        status: 'completed',
+        createdAt: ISODate('2026-03-10T12:00:00.000Z'),
+        dueDate: ISODate('2026-05-30T18:00:00.000Z'),
+        tasksCount: 2,
+        membersCount: 3,
+        ownerName: 'Олена Петренко'
+      },
+      {
+        _id: ObjectId('6a3c3f1a339a45d9b9abc11b'),
+        title: 'Система обліку помилок',
+        status: 'active',
+        createdAt: ISODate('2026-03-01T11:00:00.000Z'),
+        dueDate: ISODate('2026-08-20T18:00:00.000Z'),
+        tasksCount: 2,
+        membersCount: 3,
+        ownerName: 'Ярослав Ткаченко'
+      }
+    ],
+    totalCount: 4,
+    page: 1,
+    pageSize: 2,
+    totalPages: 2
+  }
+]
+
+========================================
+$match перед $facet використано.
+$facet виконано успішно.
+$sort виконано успішно.
+$skip виконано успішно.
+$limit виконано успішно.
+$count виконано в окремій гілці $facet.
+$lookup усередині гілки data виконано.
+Дані та загальна кількість отримані одним запитом.
+Пагінацію виконано успішно.
+========================================
+Поточна база даних: task_manager_db
+
+========================================
+ІНДЕКСИ ТА EXPLAIN
+========================================
+
+1. Індекси до створення нових індексів
+
+Індекси users:
+[
+  {
+    v: 2,
+    key: {
+      _id: 1
+    },
+    name: '_id_'
+  },
+  {
+    v: 2,
+    key: {
+      email: 1
+    },
+    name: 'unique_user_email',
+    unique: true
+  }
+]
+
+Індекси projects:
+[
+  {
+    v: 2,
+    key: {
+      _id: 1
+    },
+    name: '_id_'
+  },
+  {
+    v: 2,
+    key: {
+      ownerId: 1
+    },
+    name: 'project_owner_index'
+  },
+  {
+    v: 2,
+    key: {
+      status: 1
+    },
+    name: 'project_status_index'
+  },
+  {
+    v: 2,
+    key: {
+      status: 1,
+      dueDate: 1
+    },
+    name: 'lab3_projects_status_due_index'
+  },
+  {
+    v: 2,
+    key: {
+      _fts: 'text',
+      _ftsx: 1
+    },
+    name: 'lab3_projects_text_index',
+    weights: {
+      description: 2,
+      title: 10
+    },
+    default_language: 'none',
+    language_override: 'language',
+    textIndexVersion: 3
+  }
+]
+
+Індекси tasks:
+[
+  {
+    v: 2,
+    key: {
+      _id: 1
+    },
+    name: '_id_'
+  },
+  {
+    v: 2,
+    key: {
+      projectId: 1
+    },
+    name: 'task_project_index'
+  },
+  {
+    v: 2,
+    key: {
+      assigneeId: 1
+    },
+    name: 'task_assignee_index'
+  },
+  {
+    v: 2,
+    key: {
+      status: 1,
+      priority: 1
+    },
+    name: 'task_status_priority_index'
+  },
+  {
+    v: 2,
+    key: {
+      dueDate: 1
+    },
+    name: 'lab3_tasks_due_date_index'
+  },
+  {
+    v: 2,
+    key: {
+      status: 1,
+      priority: 1,
+      dueDate: 1
+    },
+    name: 'lab3_tasks_status_priority_due_index'
+  },
+  {
+    v: 2,
+    key: {
+      assigneeId: 1,
+      dueDate: 1
+    },
+    name: 'lab3_tasks_active_assignee_partial',
+    partialFilterExpression: {
+      status: 'in_progress'
+    }
+  },
+  {
+    v: 2,
+    key: {
+      _fts: 'text',
+      _ftsx: 1
+    },
+    name: 'lab3_tasks_text_index',
+    weights: {
+      description: 1,
+      tags: 5,
+      title: 10
+    },
+    default_language: 'none',
+    language_override: 'language',
+    textIndexVersion: 3
+  }
+]
+
+2. Видалення старих індексів лабораторної №3
+Старий індекс lab3_tasks_due_date_index видалено.
+Старий індекс lab3_tasks_status_priority_due_index видалено.
+Старий індекс lab3_projects_status_due_index видалено.
+Старий індекс lab3_tasks_active_assignee_partial видалено.
+
+3. Explain до створення індексу
+
+План без використання індексу:
+{
+  stages: [
+    'SORT',
+    'COLLSCAN'
+  ],
+  nReturned: 6,
+  totalDocsExamined: 8,
+  totalKeysExamined: 0,
+  executionTimeMillis: 0
+}
+
+4. Створення одиночного індексу для dueDate
+Створено індекс: lab3_tasks_due_date_index
+
+5. Explain після створення індексу
+
+План з використанням індексу:
+{
+  stages: [
+    'FETCH',
+    'IXSCAN'
+  ],
+  nReturned: 6,
+  totalDocsExamined: 6,
+  totalKeysExamined: 6,
+  executionTimeMillis: 15
+}
+
+6. Створення складеного індексу tasks
+Створено складений індекс: lab3_tasks_status_priority_due_index
+
+Explain складеного індексу tasks:
+{
+  stages: [
+    'FETCH',
+    'IXSCAN'
+  ],
+  nReturned: 2,
+  totalDocsExamined: 2,
+  totalKeysExamined: 2,
+  executionTimeMillis: 17
+}
+
+7. Створення складеного індексу projects
+Створено складений індекс: lab3_projects_status_due_index
+
+Explain складеного індексу projects:
+{
+  stages: [
+    'FETCH',
+    'IXSCAN'
+  ],
+  nReturned: 2,
+  totalDocsExamined: 2,
+  totalKeysExamined: 2,
+  executionTimeMillis: 14
+}
+
+8. Створення часткового індексу
+Створено частковий індекс: lab3_tasks_active_assignee_partial
+
+Explain часткового індексу:
+{
+  stages: [
+    'FETCH',
+    'IXSCAN'
+  ],
+  nReturned: 2,
+  totalDocsExamined: 2,
+  totalKeysExamined: 2,
+  executionTimeMillis: 0
+}
+
+9. Перевірка унікального індексу email
+Унікальний індекс знайдено: unique_user_email
+Унікальний індекс працює правильно.
+Документ із дубльованим email відхилено.
+
+10. Демонстрація dropIndex()
+Тимчасовий індекс створено: lab3_temporary_created_at_index
+
+Індекси перед видаленням тимчасового індексу:
+[
+  {
+    v: 2,
+    key: {
+      _id: 1
+    },
+    name: '_id_'
+  },
+  {
+    v: 2,
+    key: {
+      projectId: 1
+    },
+    name: 'task_project_index'
+  },
+  {
+    v: 2,
+    key: {
+      assigneeId: 1
+    },
+    name: 'task_assignee_index'
+  },
+  {
+    v: 2,
+    key: {
+      status: 1,
+      priority: 1
+    },
+    name: 'task_status_priority_index'
+  },
+  {
+    v: 2,
+    key: {
+      _fts: 'text',
+      _ftsx: 1
+    },
+    name: 'lab3_tasks_text_index',
+    weights: {
+      description: 1,
+      tags: 5,
+      title: 10
+    },
+    default_language: 'none',
+    language_override: 'language',
+    textIndexVersion: 3
+  },
+  {
+    v: 2,
+    key: {
+      dueDate: 1
+    },
+    name: 'lab3_tasks_due_date_index'
+  },
+  {
+    v: 2,
+    key: {
+      status: 1,
+      priority: 1,
+      dueDate: 1
+    },
+    name: 'lab3_tasks_status_priority_due_index'
+  },
+  {
+    v: 2,
+    key: {
+      assigneeId: 1,
+      dueDate: 1
+    },
+    name: 'lab3_tasks_active_assignee_partial',
+    partialFilterExpression: {
+      status: 'in_progress'
+    }
+  },
+  {
+    v: 2,
+    key: {
+      createdAt: -1
+    },
+    name: 'lab3_temporary_created_at_index'
+  }
+]
+{
+  nIndexesWas: 9,
+  ok: 1
+}
+Тимчасовий індекс успішно видалено.
+
+11. Фінальні індекси users:
+[
+  {
+    v: 2,
+    key: {
+      _id: 1
+    },
+    name: '_id_'
+  },
+  {
+    v: 2,
+    key: {
+      email: 1
+    },
+    name: 'unique_user_email',
+    unique: true
+  }
+]
+
+Фінальні індекси projects:
+[
+  {
+    v: 2,
+    key: {
+      _id: 1
+    },
+    name: '_id_'
+  },
+  {
+    v: 2,
+    key: {
+      ownerId: 1
+    },
+    name: 'project_owner_index'
+  },
+  {
+    v: 2,
+    key: {
+      status: 1
+    },
+    name: 'project_status_index'
+  },
+  {
+    v: 2,
+    key: {
+      _fts: 'text',
+      _ftsx: 1
+    },
+    name: 'lab3_projects_text_index',
+    weights: {
+      description: 2,
+      title: 10
+    },
+    default_language: 'none',
+    language_override: 'language',
+    textIndexVersion: 3
+  },
+  {
+    v: 2,
+    key: {
+      status: 1,
+      dueDate: 1
+    },
+    name: 'lab3_projects_status_due_index'
+  }
+]
+
+Фінальні індекси tasks:
+[
+  {
+    v: 2,
+    key: {
+      _id: 1
+    },
+    name: '_id_'
+  },
+  {
+    v: 2,
+    key: {
+      projectId: 1
+    },
+    name: 'task_project_index'
+  },
+  {
+    v: 2,
+    key: {
+      assigneeId: 1
+    },
+    name: 'task_assignee_index'
+  },
+  {
+    v: 2,
+    key: {
+      status: 1,
+      priority: 1
+    },
+    name: 'task_status_priority_index'
+  },
+  {
+    v: 2,
+    key: {
+      _fts: 'text',
+      _ftsx: 1
+    },
+    name: 'lab3_tasks_text_index',
+    weights: {
+      description: 1,
+      tags: 5,
+      title: 10
+    },
+    default_language: 'none',
+    language_override: 'language',
+    textIndexVersion: 3
+  },
+  {
+    v: 2,
+    key: {
+      dueDate: 1
+    },
+    name: 'lab3_tasks_due_date_index'
+  },
+  {
+    v: 2,
+    key: {
+      status: 1,
+      priority: 1,
+      dueDate: 1
+    },
+    name: 'lab3_tasks_status_priority_due_index'
+  },
+  {
+    v: 2,
+    key: {
+      assigneeId: 1,
+      dueDate: 1
+    },
+    name: 'lab3_tasks_active_assignee_partial',
+    partialFilterExpression: {
+      status: 'in_progress'
+    }
+  }
+]
+
+12. Порівняння COLLSCAN та IXSCAN
+{
+  beforeIndex: {
+    totalDocsExamined: 8,
+    totalKeysExamined: 0,
+    nReturned: 6
+  },
+  afterIndex: {
+    totalDocsExamined: 6,
+    totalKeysExamined: 6,
+    nReturned: 6
+  }
+}
+
+========================================
+Одиночний індекс створено.
+Складені індекси створено.
+Частковий індекс створено.
+Унікальний індекс перевірено.
+getIndexes виконано.
+dropIndex виконано.
+COLLSCAN продемонстровано.
+IXSCAN продемонстровано.
+explain("executionStats") виконано.
+Правило ESR враховано.
+========================================
+Поточна база даних: task_manager_db
+
+========================================
+ПОВНОТЕКСТОВИЙ ПОШУК ЧЕРЕЗ $text
+========================================
+
+1. Перевірка старих текстових індексів...
+Знайдено текстовий індекс tasks: lab3_tasks_text_index
+{
+  nIndexesWas: 8,
+  ok: 1
+}
+Знайдено текстовий індекс projects: lab3_projects_text_index
+{
+  nIndexesWas: 5,
+  ok: 1
+}
+
+2. Створення текстового індексу tasks...
+Створено індекс: lab3_tasks_text_index
+
+3. Створення текстового індексу projects...
+Створено індекс: lab3_projects_text_index
+
+4. Індекси колекції tasks:
+[
+  {
+    v: 2,
+    key: {
+      _id: 1
+    },
+    name: '_id_'
+  },
+  {
+    v: 2,
+    key: {
+      projectId: 1
+    },
+    name: 'task_project_index'
+  },
+  {
+    v: 2,
+    key: {
+      assigneeId: 1
+    },
+    name: 'task_assignee_index'
+  },
+  {
+    v: 2,
+    key: {
+      status: 1,
+      priority: 1
+    },
+    name: 'task_status_priority_index'
+  },
+  {
+    v: 2,
+    key: {
+      dueDate: 1
+    },
+    name: 'lab3_tasks_due_date_index'
+  },
+  {
+    v: 2,
+    key: {
+      status: 1,
+      priority: 1,
+      dueDate: 1
+    },
+    name: 'lab3_tasks_status_priority_due_index'
+  },
+  {
+    v: 2,
+    key: {
+      assigneeId: 1,
+      dueDate: 1
+    },
+    name: 'lab3_tasks_active_assignee_partial',
+    partialFilterExpression: {
+      status: 'in_progress'
+    }
+  },
+  {
+    v: 2,
+    key: {
+      _fts: 'text',
+      _ftsx: 1
+    },
+    name: 'lab3_tasks_text_index',
+    weights: {
+      description: 1,
+      tags: 5,
+      title: 10
+    },
+    default_language: 'none',
+    language_override: 'language',
+    textIndexVersion: 3
+  }
+]
+
+Індекси колекції projects:
+[
+  {
+    v: 2,
+    key: {
+      _id: 1
+    },
+    name: '_id_'
+  },
+  {
+    v: 2,
+    key: {
+      ownerId: 1
+    },
+    name: 'project_owner_index'
+  },
+  {
+    v: 2,
+    key: {
+      status: 1
+    },
+    name: 'project_status_index'
+  },
+  {
+    v: 2,
+    key: {
+      status: 1,
+      dueDate: 1
+    },
+    name: 'lab3_projects_status_due_index'
+  },
+  {
+    v: 2,
+    key: {
+      _fts: 'text',
+      _ftsx: 1
+    },
+    name: 'lab3_projects_text_index',
+    weights: {
+      description: 2,
+      title: 10
+    },
+    default_language: 'none',
+    language_override: 'language',
+    textIndexVersion: 3
+  }
+]
+
+5. GET /search?q=mongodb
+Пошук завдань за словом mongodb:
+[
+  {
+    _id: ObjectId('6a3c3f1a339a45d9b9abc11d'),
+    title: 'Створити структуру бази даних',
+    description: 'Розробити колекції users, projects та tasks з правилами валідації',
+    tags: [
+      'mongodb',
+      'database'
+    ],
+    score: 5.5
+  }
+]
+
+6. Пошук за точною фразою "структуру бази даних":
+[
+  {
+    _id: ObjectId('6a3c3f1a339a45d9b9abc11d'),
+    title: 'Створити структуру бази даних',
+    description: 'Розробити колекції users, projects та tasks з правилами валідації',
+    score: 18.75
+  }
+]
+
+7. Пошук слова система з виключенням слова помилок:
+[
+  {
+    _id: ObjectId('6a3c3f1a339a45d9b9abc119'),
+    title: 'Система керування завданнями',
+    description: 'Вебсистема для створення проєктів та керування командними завданнями',
+    score: 6.666666666666666
+  },
+  {
+    _id: ObjectId('6a3c3f1a339a45d9b9abc11c'),
+    title: 'Портал документації',
+    description: 'Система для збереження та перегляду технічної документації',
+    score: 1.1428571428571428
+  }
+]
+
+8. Пошук завдань за тегом frontend:
+[
+  {
+    _id: ObjectId('6a3c3f1a339a45d9b9abc11f'),
+    title: 'Розробити каталог товарів',
+    tags: [
+      'catalog',
+      'frontend'
+    ],
+    score: 5.5
+  },
+  {
+    _id: ObjectId('6a3c3f1a339a45d9b9abc11e'),
+    title: 'Створити форму авторизації',
+    tags: [
+      'frontend',
+      'auth'
+    ],
+    score: 5.5
+  }
+]
+
+9. GET /search?q=завдання&page=1&limit=5
+[
+  {
+    data: [],
+    totalCount: 0,
+    page: 1,
+    pageSize: 5,
+    totalPages: 0
+  }
+]
+
+10. GET /search?q=тестове&page=1&limit=3
+[
+  {
+    data: [],
+    totalCount: 0,
+    page: 1,
+    pageSize: 3,
+    totalPages: 0
+  }
+]
+
+11. Explain повнотекстового пошуку:
+{
+  nReturned: 1,
+  totalDocsExamined: 1,
+  totalKeysExamined: 1,
+  executionTimeMillis: 0,
+  indexName: 'lab3_tasks_text_index'
+}
+
+12. Кількість текстових індексів у tasks:
+1
+У колекції tasks використовується один текстовий індекс, який охоплює кілька полів.
+
+========================================
+Текстовий індекс tasks створено.
+Текстовий індекс projects створено.
+$text через find виконано.
+Пошук точної фрази виконано.
+Виключення слова з пошуку виконано.
+Пошук у масиві tags виконано.
+$text у Aggregation Pipeline виконано.
+$match із $text розміщено першим.
+Сортування за textScore виконано.
+Endpoint /search реалізовано.
+========================================
+Поточна база даних: task_manager_db
+
+========================================
+ДОДАТКОВІ ПРИКЛАДИ AGGREGATION ТА ІНДЕКСІВ
+========================================
+
+1. Статистика завдань за пріоритетом:
+[
+  {
+    tasksCount: 3,
+    minimumChecklistSize: 2,
+    maximumChecklistSize: 3,
+    earliestDueDate: ISODate('2026-06-25T18:00:00.000Z'),
+    latestDueDate: ISODate('2026-07-05T18:00:00.000Z'),
+    priority: 'high',
+    averageChecklistSize: 2.67
+  },
+  {
+    tasksCount: 2,
+    minimumChecklistSize: 2,
+    maximumChecklistSize: 3,
+    earliestDueDate: ISODate('2026-05-20T18:00:00.000Z'),
+    latestDueDate: ISODate('2026-05-20T18:00:00.000Z'),
+    priority: 'low',
+    averageChecklistSize: 2.5
+  },
+  {
+    tasksCount: 2,
+    minimumChecklistSize: 2,
+    maximumChecklistSize: 2,
+    earliestDueDate: ISODate('2026-07-10T18:00:00.000Z'),
+    latestDueDate: ISODate('2026-07-15T18:00:00.000Z'),
+    priority: 'medium',
+    averageChecklistSize: 2
+  },
+  {
+    tasksCount: 1,
+    minimumChecklistSize: 3,
+    maximumChecklistSize: 3,
+    earliestDueDate: ISODate('2026-07-20T18:00:00.000Z'),
+    latestDueDate: ISODate('2026-07-20T18:00:00.000Z'),
+    priority: 'critical',
+    averageChecklistSize: 3
+  }
+]
+
+2. Групування за status і priority:
+[
+  {
+    tasksCount: 1,
+    taskTitles: [
+      'Створити структуру бази даних'
+    ],
+    status: 'done',
+    priority: 'high'
+  },
+  {
+    tasksCount: 2,
+    taskTitles: [
+      'Перевірити документацію API',
+      'Підготувати інструкцію користувача'
+    ],
+    status: 'done',
+    priority: 'low'
+  },
+  {
+    tasksCount: 2,
+    taskTitles: [
+      'Створити форму авторизації',
+      'Створити форму повідомлення про помилку'
+    ],
+    status: 'in_progress',
+    priority: 'high'
+  },
+  {
+    tasksCount: 1,
+    taskTitles: [
+      'Додати кошик покупок'
+    ],
+    status: 'review',
+    priority: 'critical'
+  },
+  {
+    tasksCount: 2,
+    taskTitles: [
+      'Розробити каталог товарів',
+      'Додати фільтрацію помилок'
+    ],
+    status: 'todo',
+    priority: 'medium'
+  }
+]
+
+3. Групування всіх документів через _id: null:
+[
+  {
+    totalTasks: 8,
+    minimumChecklistItems: 2,
+    maximumChecklistItems: 3,
+    uniqueStatuses: [
+      'todo',
+      'done',
+      'in_progress',
+      'review'
+    ],
+    uniquePriorities: [
+      'medium',
+      'high',
+      'critical',
+      'low'
+    ],
+    averageChecklistItems: 2.5
+  }
+]
+
+4. Обчислювані поля у $project:
+[
+  {
+    title: 'Додати кошик покупок',
+    status: 'review',
+    checklistTotal: 3,
+    checklistCompleted: 2,
+    titleWithStatus: 'Додати кошик покупок — review',
+    priorityWeight: 4
+  },
+  {
+    title: 'Створити структуру бази даних',
+    status: 'done',
+    checklistTotal: 3,
+    checklistCompleted: 3,
+    titleWithStatus: 'Створити структуру бази даних — done',
+    priorityWeight: 3
+  },
+  {
+    title: 'Створити форму авторизації',
+    status: 'in_progress',
+    checklistTotal: 2,
+    checklistCompleted: 1,
+    titleWithStatus: 'Створити форму авторизації — in_progress',
+    priorityWeight: 3
+  },
+  {
+    title: 'Створити форму повідомлення про помилку',
+    status: 'in_progress',
+    checklistTotal: 3,
+    checklistCompleted: 2,
+    titleWithStatus: 'Створити форму повідомлення про помилку — in_progress',
+    priorityWeight: 3
+  },
+  {
+    title: 'Додати фільтрацію помилок',
+    status: 'todo',
+    checklistTotal: 2,
+    checklistCompleted: 0,
+    titleWithStatus: 'Додати фільтрацію помилок — todo',
+    priorityWeight: 2
+  }
+]
+
+5. $unwind із preserveNullAndEmptyArrays:
+[
+  {
+    title: 'Додати кошик покупок',
+    tag: 'backend'
+  },
+  {
+    title: 'Додати кошик покупок',
+    tag: 'cart'
+  },
+  {
+    title: 'Додати фільтрацію помилок',
+    tag: 'filter'
+  },
+  {
+    title: 'Додати фільтрацію помилок',
+    tag: 'search'
+  },
+  {
+    title: 'Перевірити документацію API',
+    tag: 'api'
+  },
+  {
+    title: 'Перевірити документацію API',
+    tag: 'docs'
+  },
+  {
+    title: 'Підготувати інструкцію користувача',
+    tag: 'documentation'
+  },
+  {
+    title: 'Підготувати інструкцію користувача',
+    tag: 'manual'
+  },
+  {
+    title: 'Розробити каталог товарів',
+    tag: 'catalog'
+  },
+  {
+    title: 'Розробити каталог товарів',
+    tag: 'frontend'
+  },
+  {
+    title: 'Створити структуру бази даних',
+    tag: 'database'
+  },
+  {
+    title: 'Створити структуру бази даних',
+    tag: 'mongodb'
+  }
+]
+
+6. Створення колекції lab3_geo_places...
+{
+  ok: 1
+}
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6a3c4fd4b766a2a6e6abc115'),
+    '1': ObjectId('6a3c4fd4b766a2a6e6abc116'),
+    '2': ObjectId('6a3c4fd4b766a2a6e6abc117'),
+    '3': ObjectId('6a3c4fd4b766a2a6e6abc118')
+  }
+}
+Додано географічних об'єктів: 4
+
+7. Створення індексу 2dsphere...
+Створено геопросторовий індекс: lab3_location_2dsphere_index
+
+Індекси геоколекції:
+[
+  {
+    v: 2,
+    key: {
+      _id: 1
+    },
+    name: '_id_'
+  },
+  {
+    v: 2,
+    key: {
+      location: '2dsphere'
+    },
+    name: 'lab3_location_2dsphere_index',
+    '2dsphereIndexVersion': 4
+  }
+]
+
+8. Пошук найближчих місць через $near:
+[
+  {
+    name: 'Центр міста',
+    category: 'center',
+    location: {
+      type: 'Point',
+      coordinates: [
+        22.2879,
+        48.6208
+      ]
+    }
+  },
+  {
+    name: 'Міський парк',
+    category: 'park',
+    location: {
+      type: 'Point',
+      coordinates: [
+        22.27,
+        48.6155
+      ]
+    }
+  },
+  {
+    name: 'Залізничний вокзал',
+    category: 'transport',
+    location: {
+      type: 'Point',
+      coordinates: [
+        22.299,
+        48.6075
+      ]
+    }
+  },
+  {
+    name: 'Університет',
+    category: 'education',
+    location: {
+      type: 'Point',
+      coordinates: [
+        22.3015,
+        48.634
+      ]
+    }
+  }
+]
+
+9. Aggregation через $geoNear:
+[
+  {
+    name: 'Центр міста',
+    category: 'center',
+    distanceInMeters: 0
+  },
+  {
+    name: 'Міський парк',
+    category: 'park',
+    distanceInMeters: 1443.35
+  },
+  {
+    name: 'Залізничний вокзал',
+    category: 'transport',
+    distanceInMeters: 1690.96
+  },
+  {
+    name: 'Університет',
+    category: 'education',
+    distanceInMeters: 1777.76
+  }
+]
+
+10. Створення додаткових індексів:
+lab3_geo_category_index
+lab3_geo_created_at_index
+
+Індекси перед dropIndexes:
+[
+  {
+    v: 2,
+    key: {
+      _id: 1
+    },
+    name: '_id_'
+  },
+  {
+    v: 2,
+    key: {
+      location: '2dsphere'
+    },
+    name: 'lab3_location_2dsphere_index',
+    '2dsphereIndexVersion': 4
+  },
+  {
+    v: 2,
+    key: {
+      category: 1
+    },
+    name: 'lab3_geo_category_index'
+  },
+  {
+    v: 2,
+    key: {
+      createdAt: -1
+    },
+    name: 'lab3_geo_created_at_index'
+  }
+]
+
+11. Демонстрація dropIndexes():
+{
+  nIndexesWas: 4,
+  msg: 'non-_id indexes dropped for collection',
+  ok: 1
+}
+
+Індекси після dropIndexes:
+[
+  {
+    v: 2,
+    key: {
+      _id: 1
+    },
+    name: '_id_'
+  }
+]
+
+12. Видалення тимчасової геоколекції:
+true
+
+13. Аналіз рекомендацій побудови pipeline:
+- $match у попередніх pipeline розміщено перед $lookup і $facet.
+- $lookup виконується після початкової фільтрації документів.
+- $project використовується наприкінці pipeline для формування відповіді.
+- $unwind розміщується перед $group, коли потрібно працювати з окремими елементами масиву.
+- $facet використовується після $match.
+- У складених індексах враховано порядок Equality, Sort, Range.
+- $geoNear розміщено першим етапом геопросторового pipeline.
+
+========================================
+$avg виконано успішно.
+$min виконано успішно.
+$max виконано успішно.
+Групування за декількома полями виконано.
+Групування з _id: null виконано.
+Обчислювані поля в $project створено.
+$unwind з preserveNullAndEmptyArrays виконано.
+Індекс 2dsphere створено.
+$near виконано успішно.
+$geoNear виконано успішно.
+getIndexes виконано.
+dropIndexes виконано.
+Рекомендації pipeline проаналізовано.
+========================================
